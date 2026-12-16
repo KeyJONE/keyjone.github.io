@@ -14,11 +14,14 @@
     margin-bottom: 1.4em;
 }
 
-.lyrics {
+.lyrics, .edicts {
     font: 1.1em "Noto Serif SC", "Songti SC", SimSun, serif;
+    max-width: 39em;
+}
+
+.lyrics {
     columns: 18em 2;
     column-gap: 3em;
-    max-width: 39em;
 }
 
 .lyrics p {
@@ -27,4 +30,16 @@
     line-height: 1.7;
     margin-bottom: 1em;
     break-inside: avoid;
+}
+
+.edicts {
+    margin-top: 3em;
+}
+
+.edicts p {
+    text-indent: 2em;
+    text-align: justify;
+    letter-spacing: 0.035em;
+    line-height: 1.9;
+    margin-bottom: 1.5em;
 }
