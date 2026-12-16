@@ -1,0 +1,30 @@
+.song h2 {
+    border: 0;
+    padding: 0.4em 0 0;
+    font-size: 1.4em;
+}
+
+.song small {
+    font-size: 0.65em;
+    font-weight: normal;
+}
+
+.song > p {
+    color: #555;
+    margin-bottom: 1.4em;
+}
+
+.lyrics {
+    font: 1.1em "Noto Serif SC", "Songti SC", SimSun, serif;
+    columns: 18em 2;
+    column-gap: 3em;
+    max-width: 39em;
+}
+
+.lyrics p {
+    white-space: pre-line;
+    word-spacing: 0.3em;
+    line-height: 1.7;
+    margin-bottom: 1em;
+    break-inside: avoid;
+}

@@ -1,6 +1,72 @@
-# jemdoc: menu{MENU}{biography.html}, addcss{custom.css}
+# jemdoc: menu{MENU}{biography.html}, addcss{custom.css}, addcss{biography.css}
 # Biography will be supplied by the owner.
 = ZHANG, Qi -- Biography
 [https://feg.um.edu.mo/cee/ Department of Civil and Environmental Engineering], [https://www.um.edu.mo/ University of Macau]
 
-Biography will be updated here.
+~~~
+{}{raw}
+<section class="song" lang="zh-Hans">
+<h2><a href="https://www.bilibili.com/en/video/BV1Zt1LzMEpb/" target="_blank" rel="noopener noreferrer">该怎么写我 <small>[MV]</small></a></h2>
+<p>白小白 &nbsp;·&nbsp; <i lang="en">How should I write me</i></p>
+<div class="lyrics">
+<p>二十岁的风 吹的人莽撞
+眼里没有山 只有远方
+天不怕地不怕心也敞亮
+以为前路坦荡 没有围墙</p>
+
+<p>三十岁的路 崎岖又漫长
+摔过几跤后 才懂什么叫扛
+<strong>有人一路顺 有人一路撞
+命这东西 从来不跟你商量</strong></p>
+
+<p>原来那股劲 只够用一趟
+用完就没了 不会再长
+它是这一生 唯一的家当
+花光了以后 再也借不上</p>
+
+<p><strong>该怎么写我 写我二十岁的狂
+该怎么写我 写我三十岁的慌
+我用一腔孤勇 换了半生平常
+回头看 我居然 学会了投降</strong></p>
+
+<p>后来我学会 把真话都咽光
+后来我学会 笑得比谁都像样
+<strong>镜子里那个人 我快认不上
+可我还是想 再疯一场</strong></p>
+
+<p>外面的风 一年比一年凉
+换过几座城 睡过几张床
+东西越攒越少 话越说越慌
+走到哪儿 都像借住一场</p>
+
+<p>夜深一安静 心就开始晃
+想老家的院 想老家的房
+想我爸的沉默 想我妈的忙
+号码按一半 又一个个删光</p>
+
+<p>该怎么写我 写我二十岁的狂
+该怎么写我 写我三十岁的慌
+我用一腔孤勇 换了半生平常
+回头看 我居然也学会了投降</p>
+
+<p>后来我学会 把真话都咽光
+后来我学会 笑得比谁都像样
+镜子里那个人 我快认不上
+可我还是想 再疯一场</p>
+
+<p>它不能存 也不能典当
+我把它花在 一路沧桑
+漂了这么多年 哪儿算故乡
+回头才懂 那是全部的胆量</p>
+
+<p>该怎么写我呢 写到这一行
+写这一路 有遗憾 有晴朗
+写两手空空 一身薄衣裳
+敢和冷风扛 和命运较量</p>
+
+<p>写到最后 就想老家那扇窗
+写我这一生 最想回的地方
+写我这一生 没白来一趟</p>
+</div>
+</section>
+~~~
