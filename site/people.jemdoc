@@ -1,7 +1,15 @@
-# jemdoc: menu{MENU}{people.html}, addcss{custom.css}
+# jemdoc: menu{MENU}{people.html}, addcss{custom.css}, addcss{people.css}
 # Page content will be supplied by the owner.
 = ZHANG, Qi -- People
 [https://feg.um.edu.mo/cee/ Department of Civil and Environmental Engineering], [https://www.um.edu.mo/ University of Macau]
 
 == CAMP Group: (C)omputational (A)nd (M)ultiscale (P)oromechanics Group
 Our research focuses on continuum mechanics, fluid flow in porous media, numerical methods, and scientific machine learning.
+
+~~~
+{}{raw}
+<div class="camp-photos">
+<a href="images/camp-dinner.png" target="_blank" rel="noopener noreferrer"><img src="images/camp-dinner.png" width="1792" height="1344" alt="Illustration of the CAMP group sharing dinner around a round table."></a>
+<a href="images/camp-hotpot.png" target="_blank" rel="noopener noreferrer"><img src="images/camp-hotpot.png" width="1792" height="1344" alt="Illustration of the CAMP group enjoying hot pot together."></a>
+</div>
+~~~

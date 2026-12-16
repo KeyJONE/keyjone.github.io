@@ -1,0 +1,16 @@
+.camp-photos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(24rem, 100%), 1fr));
+    gap: 1em;
+    max-width: 1200px;
+}
+
+.camp-photos a:hover {
+    border-bottom: none;
+}
+
+.camp-photos img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
