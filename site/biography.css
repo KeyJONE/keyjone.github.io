@@ -32,8 +32,12 @@
     break-inside: avoid;
 }
 
-.edicts, .edicts p + p {
-    margin-top: 3em;
+#layout-content .edicts h2 {
+    border: 0;
+    margin: 0;
+    padding: 0.8em 0 0.4em;
+    font-size: 1.25em;
+    line-height: 1.2;
 }
 
 .edicts p {
@@ -41,5 +45,5 @@
     text-align: justify;
     letter-spacing: 0.035em;
     line-height: 1.9;
-    margin-bottom: 1.5em;
+    margin-bottom: 0;
 }
