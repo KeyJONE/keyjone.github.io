@@ -1,5 +1,17 @@
 [
   {
+    "id": 58,
+    "slug": "an-iso-strain-dual-constituent-constitutive-model-for-thmc-analysis",
+    "title": "An Iso-Strain Dual-Constituent Constitutive Model for THMC Analysis of Methane Hydrate-Bearing Sediments",
+    "authors": [
+      "Z.-Q. Tang",
+      "Q. Zhang",
+      "Y. Zhao"
+    ],
+    "group_year": 2027,
+    "detail_page": false
+  },
+  {
     "id": 53,
     "slug": "multiscale-modeling-of-hydrate-extraction-by-thermal-stimulation",
     "title": "Multiscale modeling of hydrate extraction by thermal stimulation: From pore-scale mechanisms to Darcy-scale simulations",

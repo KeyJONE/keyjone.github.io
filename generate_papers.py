@@ -119,6 +119,8 @@ def generate():
                    if p.get('detail_page',True) else text(p['title']))
             index.append(': {'+title+'} '+text(authors(p['authors'])))
         index.append('')
+        if year==2027:
+            index.extend([r'\n',''])
     (SITE/'publications.jemdoc').write_text('\n'.join(index).rstrip()+'\n',encoding='utf-8',newline='\n')
     for p in papers:
         if not p.get('detail_page',True):
