@@ -12,6 +12,14 @@
     "detail_page": false
   },
   {
+    "id": 59,
+    "slug": "finite-volume-constrained-neural-operators-for-label-free-parametric-learning",
+    "title": "Finite-Volume-Constrained Neural Operators for Label-Free Parametric Learning of Transient Darcy Flows in Heterogeneous Porous Media",
+    "authors": [],
+    "group_year": 2027,
+    "detail_page": false
+  },
+  {
     "id": 53,
     "slug": "multiscale-modeling-of-hydrate-extraction-by-thermal-stimulation",
     "title": "Multiscale modeling of hydrate extraction by thermal stimulation: From pore-scale mechanisms to Darcy-scale simulations",

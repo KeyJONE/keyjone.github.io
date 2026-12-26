@@ -117,7 +117,7 @@ def generate():
         for p in (p for p in papers if p['group_year']==year):
             title=(link('papers/'+p['slug']+'.html',p['title'])
                    if p.get('detail_page',True) else text(p['title']))
-            index.append(': {'+title+'} '+text(authors(p['authors'])))
+            index.append((': {'+title+'} '+text(authors(p['authors']))).rstrip())
         index.append('')
     (SITE/'publications.jemdoc').write_text('\n'.join(index).rstrip()+'\n',encoding='utf-8',newline='\n')
     for p in papers:
