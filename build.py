@@ -65,8 +65,11 @@ def main():
             cwd=SITE / "papers", env=env, check=True,
         )
     note_sources = sorted((SITE / "notes").glob("*.jemdoc"))
+    html_notes = sorted((SITE / "notes").glob("*.html"))
+    (OUT / "notes").mkdir(exist_ok=True)
+    for note in html_notes:
+        shutil.copy2(note, OUT / "notes" / note.name)
     if note_sources:
-        (OUT / "notes").mkdir(exist_ok=True)
         subprocess.run(
             [sys.executable, "-X", "utf8", str(TOOL / "jemdoc"), "-c", "../notes.conf",
              "-o", str(OUT / "notes") + os.sep, *[p.name for p in note_sources]],
@@ -88,7 +91,7 @@ def main():
     if animations.is_dir():
         shutil.copytree(animations, OUT / "notes" / "animations", dirs_exist_ok=True)
     (OUT / ".nojekyll").touch()
-    all_sources = [SITE / source for source in sources] + paper_sources + note_sources
+    all_sources = [SITE / source for source in sources] + paper_sources + note_sources + html_notes
     for source in all_sources:
         page = OUT / source.relative_to(SITE).with_suffix(".html")
         markup = page.read_text(encoding="utf-8")
