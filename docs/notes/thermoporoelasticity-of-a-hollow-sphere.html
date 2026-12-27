@@ -92,6 +92,23 @@ code{overflow-wrap:anywhere}
 .copy:hover{background:var(--soft)}
 footer{border-top:1px solid var(--line);margin-top:32px;padding:15px 0 42px;color:var(--muted);font-size:13px}
 figcaption{color:var(--muted);font-size:13px}
+#sphere-benchmark-fig {
+  margin:0 auto 20px;max-width:752px;font:15px/1.4 var(--sans);font-variant-numeric:tabular-nums;
+  --outer: #2d74b9;
+  --inner: #a56437;
+  --rule: #cecfd2;
+  --axis: #565b62;
+}
+#sphere-benchmark-fig svg {display:block;width:100%;fill:var(--ink)}
+#sphere-benchmark-fig .notation {font-family:var(--serif);font-size:17px;font-style:italic}
+#sphere-benchmark-fig .shell-note {font-family:var(--serif);font-size:16px}
+#sphere-benchmark-fig .wall-label {font-weight:600}
+#sphere-benchmark-fig .curve {font-size:12px}
+#sphere-benchmark-fig hr {border:0;border-top:1px solid var(--line);margin:12px 0}
+#hs-time {display:block;width:100%;height:32px;margin:7px 0 0}
+#hs-schedule {margin-top:6px}
+@media (pointer:coarse){#hs-time{height:44px}}
+@media print{#hs-time{display:none}}
 @media(max-width:670px){
 body{font-size:17px;width:91%}header{padding-top:27px}h1{font-size:31px}h2{font-size:25px}h3{font-size:20px}
 nav{font-size:14px;gap:15px}table,.index,.small{font-size:14px}th{font-size:13px}td,th{padding:8px 7px}
@@ -171,6 +188,66 @@ footer{border-top:1px solid var(--line);color:var(--muted);font-size:14px;paddin
 </header>
 <section id="model">
 <h2>Problem definition</h2>
+<figure id="sphere-benchmark-fig" hidden>
+  <svg id="hs-section" role="img" aria-label="Three-dimensional cutaway of a saturated spherical shell with one quarter removed to reveal the cavity. Liquid pressure acts radially outward on the inner surface. The outer surface is traction-free.">
+    <defs>
+      <pattern id="hs-hatch" width="8" height="8" patternUnits="userSpaceOnUse">
+        <path d="M-2 2L2 -2 M0 8L8 0 M6 10L10 6" fill="none" stroke="var(--outer)" stroke-opacity=".15" stroke-width=".85"/>
+      </pattern>
+      <radialGradient id="hs-skin" cx="31%" cy="22%" r="81%">
+        <stop offset="0" stop-color="#deefff"/>
+        <stop offset=".54" stop-color="#97cdff"/>
+        <stop offset=".9" stop-color="#4483c1"/>
+        <stop offset="1" stop-color="#679bcd"/>
+      </radialGradient>
+      <radialGradient id="hs-lining" cx="66%" cy="86%" r="89%">
+        <stop offset="0" stop-color="#fef5ef"/>
+        <stop offset=".62" stop-color="#fce1ce"/>
+        <stop offset="1" stop-color="#c29677"/>
+      </radialGradient>
+      <linearGradient id="hs-face" x1="0" y1="0" x2="1" y2=".7">
+        <stop offset="0" stop-color="#c2d7eb"/>
+        <stop offset="1" stop-color="#e4edf6"/>
+      </linearGradient>
+      <linearGradient id="hs-baseplate" x1="0" y1="0" x2=".2" y2="1">
+        <stop offset="0" stop-color="#d1e0f0"/>
+        <stop offset="1" stop-color="#f9fbfd"/>
+      </linearGradient>
+    </defs>
+    <g id="hs-shell">
+      <circle id="hs-body" fill="url(#hs-skin)" stroke="var(--outer)" stroke-width="1.2"/>
+      <path id="hs-curves" stroke="var(--outer)" stroke-opacity=".50" stroke-width=".85" fill="none"/>
+      <path id="hs-vertical" fill="url(#hs-face)" stroke="var(--outer)" stroke-width="1.1"/>
+      <path id="hs-hatching" fill="url(#hs-hatch)"/>
+      <path id="hs-horizontal" fill="url(#hs-baseplate)" stroke="var(--outer)" stroke-width="1.1"/>
+      <path id="hs-cavity" fill="url(#hs-lining)" stroke="var(--inner)" stroke-width="1.6"/>
+      <g id="hs-pressure" fill="var(--inner)"></g>
+      <text text-anchor="middle" y="1" class="notation" fill="var(--ink)">p<tspan dy="4" font-size="12">w</tspan></text>
+    </g>
+    <g id="hs-walls"></g>
+  </svg>
+  <hr>
+  <div class="toolrow">
+    <label for="hs-time">Transient loading</label>
+    <output id="hs-clock" for="hs-time">100 s</output>
+  </div>
+  <svg class="curve" id="hs-schedule" role="img" aria-label="The inner boundary values ramp linearly from zero to full load in 100 seconds and remain constant until 300 seconds.">
+    <path id="hs-area" fill="#fef3eb"/>
+    <path id="hs-base" fill="none" stroke="var(--rule)"/>
+    <path id="hs-knee" fill="none" stroke="var(--axis)" stroke-dasharray="3 3"/>
+    <path id="hs-ramp" fill="none" stroke="var(--inner)" stroke-width="2" stroke-linejoin="round"/>
+    <path id="hs-probe" fill="none" stroke="var(--inner)" stroke-width="1.5"/>
+    <circle id="hs-cursor" r="4.5" fill="var(--inner)"/>
+    <g fill="var(--axis)">
+      <text x="8" y="85">0 s</text>
+      <text id="hs-break" y="85" text-anchor="middle">100 s</text>
+      <text id="hs-end" y="85" text-anchor="end">300 s</text>
+    </g>
+    <text id="hs-rise" y="15" text-anchor="middle">Linear ramp</text>
+    <text id="hs-hold" y="15" text-anchor="middle">Constant load</text>
+  </svg>
+  <input type="range" id="hs-time" min="0" max="300" value="100" step="1">
+</figure>
 <p>The shell extends from an inner radius <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mi>i</mi></msub><mo>=</mo><mn>1</mn><mtext> </mtext><mi mathvariant="normal">m</mi></mrow><annotation encoding="application/x-tex">R_i=1\,\mathrm m</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0077em;">R</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.0077em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">1</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathrm">m</span></span></span></span> to an outer radius <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mi>o</mi></msub><mo>=</mo><mn>2</mn><mtext> </mtext><mi mathvariant="normal">m</mi></mrow><annotation encoding="application/x-tex">R_o=2\,\mathrm m</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0077em;">R</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0077em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">o</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">2</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathrm">m</span></span></span></span>. The spherical radius <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi></mrow><annotation encoding="application/x-tex">R</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0077em;">R</span></span></span></span> is measured from the center. The shell is homogeneous, isotropic and fully saturated. The model assumes small strains, quasistatic equilibrium and a common temperature for the grains and fluid. There are no body forces, fluid sources or heat sources within the shell.</p>
 <p>Let <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi></mrow><annotation encoding="application/x-tex">p</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">p</span></span></span></span> be gauge pore pressure, <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi></mrow><annotation encoding="application/x-tex">T</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">T</span></span></span></span> absolute temperature and <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ϑ</mi><mo>=</mo><mi>T</mi><mo>−</mo><msub><mi>T</mi><mrow><mi mathvariant="normal">r</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">f</mi></mrow></msub></mrow><annotation encoding="application/x-tex">\vartheta=T-T_{\rm ref}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal">ϑ</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight"><span class="mord mathrm mtight" style="margin-right:0.0778em;">ref</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> the rise above the initial, stress-free temperature <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>T</mi><mrow><mi mathvariant="normal">r</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">f</mi></mrow></msub><mo>=</mo><mn>293.15</mn><mtext> </mtext><mi mathvariant="normal">K</mi></mrow><annotation encoding="application/x-tex">T_{\rm ref}=293.15\,\mathrm K</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight"><span class="mord mathrm mtight" style="margin-right:0.0778em;">ref</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord">293.15</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathrm">K</span></span></span></span>. The total radial stress is <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>σ</mi><mi>R</mi></msub></mrow><annotation encoding="application/x-tex">\sigma_R</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">σ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0077em;">R</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span>. Pressure is positive in compression and stress is positive in tension.</p>
 <h3>Prescribed boundary conditions</h3>
@@ -613,6 +690,164 @@ end
 </main>
 <footer><div class="foot"><span>Hollow sphere benchmark &nbsp; / &nbsp; Version 1.2</span><a href="#top">Back to top ↑</a></div></footer>
 <script>'use strict';
+(() => {
+  const root = document.getElementById("sphere-benchmark-fig");
+  const byId = name => root.querySelector("#hs-" + name);
+  const set = (el,attrs) => { for(const [key,val] of Object.entries(attrs)) el.setAttribute(key,val); };
+  const add = (parent,tag,attrs,content) => {
+    const node = document.createElementNS("http://www.w3.org/2000/svg",tag);
+    set(node,attrs);
+    if(content !== undefined) node.textContent = content;
+    parent.appendChild(node);
+    return node;
+  };
+  const time = byId("time");
+  const arrows = [];
+  const values = [];
+  let w, r, a, span;
+  const {sin,cos,PI} = Math;
+  // Orthographic projection of the two perpendicular cut faces.
+  const az = .76, elev = .46;
+  const project = (x,y,z) => [x*sin(az)+y*cos(az),(x*cos(az)-y*sin(az))*sin(elev)-z*cos(elev)];
+  const up = t => project(0,-cos(t),sin(t));
+  const down = t => project(sin(t),-cos(t),0);
+  const xy = (point,k) => point.map(v=>(v*k).toFixed(2)).join(" ");
+  function drawShell(){
+    set(byId("body"),{r});
+    let curves = "";
+    const line = (x,y,z) => {
+      const visible=(x*cos(az)-y*sin(az))*cos(elev)+z*sin(elev) >= 0;
+      if(visible) curves += (line.drawing?"L":"M")+xy(project(x,y,z),r);
+      line.drawing=visible;
+    };
+    for(let j=-3;j<=3;j++){
+      const phi=j*PI/8;
+      line.drawing=false;
+      for(let i=0;i<=480;i++) {
+        const t=2*PI*i/480;
+        line(cos(phi)*cos(t),cos(phi)*sin(t),sin(phi));
+      }
+    }
+    for(let j=0;j<12;j++){
+      const t=PI*j/6;
+      line.drawing=false;
+      for(let i=0;i<=240;i++){
+        const phi=PI*(i/240-.5);
+        line(cos(phi)*cos(t),cos(phi)*sin(t),sin(phi));
+      }
+    }
+    set(byId("curves"),{d:curves});
+    const arc = (fn,k,reverse) => Array.from({length:121},(_,i)=>xy(fn((reverse?120-i:i)*PI/120),k)).join("L");
+    const face = fn => "M"+arc(fn,r,false)+"L"+arc(fn,a,true)+"Z";
+    set(byId("vertical"),{d:face(up)});
+    set(byId("hatching"),{d:face(up)});
+    set(byId("horizontal"),{d:face(down)});
+    set(byId("cavity"),{d:"M"+arc(up,a,false)+"L"+arc(down,a,true)+"Z"});
+    byId("pressure").replaceChildren();
+    arrows.length=0;
+    for(const [plane,steps] of [[up,[.14,.38,.62,.86]],[down,[.05,.28,.54,.78]]]){
+      for(const u of steps) {
+        const [x,y]=plane(PI*u);
+        const el=add(byId("pressure"),"path",{transform:"rotate("+(Math.atan2(y,x)*180/PI)+")"});
+        arrows.push({el,tip:Math.hypot(x,y)*a-1.6});
+      }
+    }
+  }
+  function wall(inside,stack,x,y,len,px,py,midX,midY) {
+    const parent = byId("walls");
+    const ink = inside ? "var(--inner)" : "var(--outer)";
+    const end = stack ? [midX,y-18] : [x-10,y-5];
+    const leader="M"+px+" "+py+" L"+midX+" "+midY+" L"+end.join(" ");
+    add(parent,"path",{d:leader,stroke:"white",fill:"none","stroke-width":3.2});
+    add(parent,"path",{d:leader,stroke:ink,fill:"none","stroke-width":1.25});
+    add(parent,"circle",{cx:px,cy:py,r:3.4,fill:ink,stroke:"white","stroke-width":1});
+    const g = add(parent,"g",{transform:"translate("+x+" "+y+")"});
+    const tight = len < 204;
+    add(g,"text",{x:stack?len/2:0,y:0,fill:ink,class:"wall-label","text-anchor":stack?"middle":"start"},inside?"Inner wall":"Outer wall");
+    const below = stack || len < 178;
+    const rad = add(g,"text",{x:below?(stack?len/2:0):len,y:below?21:0,"text-anchor":below?(stack?"middle":"start"):"end",class:"shell-note"});
+    add(rad,"tspan",{"font-style":"italic"},"R");
+    add(rad,"tspan",{dy:4,"font-size":12,"font-style":"italic"},inside?"i":"o");
+    add(rad,"tspan",{dy:-4},inside?" = 1 m":" = 2 m");
+    const start = below?37:14;
+    add(g,"path",{d:"M0 "+(start-4)+"h"+len,stroke:"var(--rule)"});
+    const labels = ["Pore pressure","Temperature rise","Total radial stress"];
+    const zero = ["0 kPa","0 K","0 kPa"];
+    labels.forEach((name,j)=>{
+      const yy = start+17+j*25;
+      const symbol = add(g,"text",{x:tight?6:1,y:yy,class:"notation"},["p","ϑ","σ"][j]);
+      if(j===2) add(symbol,"tspan",{dy:4,"font-size":11},"R");
+      if(!tight) add(g,"text",{x:26,y:yy,"font-size":len<230?12:13},name);
+      const val = add(g,"text",{x:len-(tight?6:0),y:yy,"text-anchor":"end","font-weight":500},zero[j]);
+      if(inside) values[j] = val;
+    });
+  }
+  function layout() {
+    w = Math.floor(root.clientWidth);
+    if(w < 1) return;
+    const stack = w < 505;
+    r = Math.round(stack?Math.min(143,(w-22)/2):Math.min(171,w*.234));
+    a = r/2;
+    const cx = stack?w/2:r+Math.round(w*.027);
+    const cy = r+10;
+    const height = stack?cy+r+151:2*r+22;
+    set(byId("section"),{viewBox:"0 0 "+w+" "+height,height});
+    set(byId("shell"),{transform:"translate("+cx+" "+cy+")"});
+    drawShell();
+    byId("walls").replaceChildren();
+    if(stack) {
+      const len = Math.min(175,w*.45);
+      const d = r*.58, e = r*.61, y = cy+r+32;
+      const [ix,iy] = down(.45*PI);
+      wall(false,true,w*.245-len/2,y,len,cx-d,cy+e,cx-d,cy+r+8);
+      wall(true,true,w*.755-len/2,y,len,cx+a*ix,cy+a*iy,cx+.5*r,cy+r+8);
+    } else {
+      const bx = Math.round(w*.595);
+      const len = Math.min(282,w-bx-12);
+      const dy = Math.max(58,.45*r);
+      const upper = cy-dy-38;
+      const lower = cy+dy-30;
+      const [ix,iy] = down(.64*PI);
+      wall(false,false,bx,upper,len,cx+.73*r,cy-.51*r,cx+r+8,upper-5);
+      wall(true,false,bx,lower,len,cx+a*ix,cy+a*iy,cx+r+6,lower-5);
+    }
+    span = w-16;
+    const k = 8+span/3;
+    const ramp = "M8 67L"+k+" 27H"+(w-8);
+    set(byId("schedule"),{viewBox:"0 0 "+w+" 89",height:89});
+    set(byId("base"),{d:"M8 67H"+(w-8)});
+    set(byId("area"),{d:ramp+"V67Z"});
+    set(byId("ramp"),{d:ramp});
+    set(byId("knee"),{d:"M"+k+" 27V67"});
+    set(byId("break"),{x:k});
+    set(byId("rise"),{x:8+span/6});
+    set(byId("hold"),{x:8+span*2/3});
+    set(byId("end"),{x:w-8});
+    update();
+  }
+  function update() {
+    const t = time.valueAsNumber;
+    const p = Math.min(100,t), f = p/100;
+    const x = 8+span*t/300, y = 67-40*f;
+    set(byId("cursor"),{cx:x,cy:y});
+    set(byId("probe"),{d:"M"+x+" "+y+"V67"});
+    byId("clock").textContent = t+" s";
+    values[0].textContent = p+" kPa";
+    values[1].textContent = (p/10)+" K";
+    values[2].textContent = (p?"−":"")+p+" kPa";
+    for(const {el,tip} of arrows) {
+      const length = 4+Math.min(.37*tip,tip-18)*f;
+      const head = Math.min(6.4,length*.62), b = head*.47;
+      const arrow = "M"+tip+" 0l"+(-head)+" "+(-b)+"V-0.85H"+(tip-length)+"v1.7H"+(tip-head)+"V"+b+"Z";
+      set(el,{d:p?arrow:""});
+    }
+    time.setAttribute("aria-valuetext",t+" seconds. Inner wall pore pressure "+p+" kPa, temperature rise "+p/10+" K, total radial stress "+(-p)+" kPa. All three outer wall values are zero.");
+  }
+  time.addEventListener("input",update);
+  root.hidden=false;
+  layout();
+  new ResizeObserver(()=>{if(Math.floor(root.clientWidth)!==w) layout();}).observe(root);
+})();
 for(const button of document.querySelectorAll('[data-copy]')){
  button.onclick=async()=>{
    const code=document.getElementById(button.dataset.copy+'-src');
