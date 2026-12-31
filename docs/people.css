@@ -5,10 +5,6 @@
     max-width: 1200px;
 }
 
-.camp-photos a:hover {
-    border-bottom: none;
-}
-
 .camp-photos img {
     display: block;
     width: 100%;

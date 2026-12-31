@@ -18,7 +18,7 @@ Multiphase flow in porous media is ubiquitous in physical processes, yet modelin
 ~~~
 {}{raw}
 <figure class="correction-figure">
-<a href="../images/hybrid-fem-table-2-correction.png" target="_blank" rel="noopener noreferrer"><img src="../images/hybrid-fem-table-2-correction.png" alt="Original Table 2 with the incorrect production fraction subscripts outlined in red."></a>
-<figcaption>Original Table 2, with the incorrect subscripts highlighted in red. Click the image to view it at full size.</figcaption>
+<img src="../images/hybrid-fem-table-2-correction.png" alt="Original Table 2 with the incorrect production fraction subscripts outlined in red.">
+<figcaption>Original Table 2, with the incorrect subscripts highlighted in red.</figcaption>
 </figure>
 ~~~

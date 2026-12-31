@@ -74,7 +74,7 @@ def abstract_content(paper):
         return [
             '~~~','{}{raw}',
             '<figure class="paper-abstract">',
-            f'<a href="{src}" target="_blank" rel="noopener noreferrer"><img src="{src}" alt="{alt}" width="{width}" height="{height}"></a>',
+            f'<img src="{src}" alt="{alt}" width="{width}" height="{height}">',
             '</figure>','~~~','',
         ]
     content=paper.get('abstract_latex') or paper.get('abstract_text') or ''
@@ -162,7 +162,7 @@ def generate():
             lines.extend([
                 '~~~','{}{raw}',
                 f'<figure class="paper-figure"{style}>',
-                f'<a href="{src}" target="_blank" rel="noopener noreferrer"><img src="{src}" alt="{alt}" width="{width}" height="{height}"></a>',
+                f'<img src="{src}" alt="{alt}" width="{width}" height="{height}">',
                 '</figure>','~~~','',
             ])
         if p.get('corrections'):
@@ -181,7 +181,7 @@ def generate():
                 lines.extend([
                     '~~~','{}{raw}',
                     '<figure class="correction-figure">',
-                    f'<a href="{src}" target="_blank" rel="noopener noreferrer"><img src="{src}" alt="{alt}"></a>',
+                    f'<img src="{src}" alt="{alt}">',
                     f'<figcaption>{caption}</figcaption>',
                     '</figure>','~~~','',
                 ])

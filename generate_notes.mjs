@@ -95,7 +95,7 @@ if (fs.existsSync(directory)) for (const file of fs.readdirSync(directory).filte
       // Reserve the PNG's aspect ratio so lazy loading does not move section links.
       const dimensions = data.subarray(0, 8).equals(Buffer.from([137,80,78,71,13,10,26,10]))
         ? ` width="${data.readUInt32BE(16)}" height="${data.readUInt32BE(20)}"` : '';
-      return `<a class="note-image-link" href="${src}" target="_blank" rel="noopener noreferrer"><img src="${src}" alt="${escape(token.text)}"${dimensions} loading="lazy"></a>`;
+      return `<img src="${src}" alt="${escape(token.text)}"${dimensions} loading="lazy">`;
     },
     html(token) { return escape(token.text); },
   };
@@ -104,7 +104,7 @@ if (fs.existsSync(directory)) for (const file of fs.readdirSync(directory).filte
   let html = parser.parse(source);
   // Keep a numbered caption inside the same visual and semantic figure as its image.
   html = html.replace(
-    /<p>(<a class="note-image-link"[^>]*><img[^>]*><\/a>)<\/p>\s*<p>(<strong>图 \d+。<\/strong>[\s\S]*?)<\/p>/g,
+    /<p>(<img[^>]*>)<\/p>\s*<p>(<strong>图 \d+。<\/strong>[\s\S]*?)<\/p>/g,
     '<figure class="note-figure">$1<figcaption>$2</figcaption></figure>\n',
   );
   html = html.replace(/<table>/g, '<div class="note-table-scroll"><table>').replace(/<\/table>/g, '</table></div>');

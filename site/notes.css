@@ -93,10 +93,6 @@
   margin: 1.4em 0;
 }
 
-.note-image-link {
-  border-bottom: none;
-}
-
 .note-figure {
   max-width: min(100%, 950px);
   margin: 1.5em 0 1.8em;
