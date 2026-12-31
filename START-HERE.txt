@@ -28,8 +28,8 @@ generate_notes.mjs 会把 Markdown 和公式转换成静态页面，公式使用
 照片放在 site/images，论文 PDF 放在 site/papers，简历放在 site/files。
 把文件放入文件夹后，还需要添加对应链接；论文的 Manuscript 链接可在 JSON
 的 manuscript_url 中改为 PDF 文件名（与该论文 HTML 同在 papers 文件夹）。
-首页头像暂时是浅灰空白占位；换照片时，把新照片放到 site/images，
-并将 index.jemdoc 中 images/portrait-placeholder.svg 改成新照片路径。
+首页头像使用 site/images/profile.jpg。换照片时可直接替换该文件，
+或将 index.jemdoc 中的图片路径改为新文件名，并更新图片描述。
 
 3. 重新生成
 双击 preview.cmd，生成后会打开首页。也可双击 build.cmd，只生成文件。
@@ -61,7 +61,7 @@ docs/.nojekyll 已准备好，GitHub 将直接发布生成的静态网页。
 按你的偏好参照 Stephen Boyd 的主页，使用白底、Helvetica 字体、蓝色标题，
 以及一直位于左侧的浅灰导航。已取消最初的手机顶部导航切换。
 窄窗口会保留桌面结构，可能需要横向滚动；放大窗口可看到完整布局。
-照片区与 Boyd 主页一样，暂按 300×200 的横向比例留白。
+首页照片按原比例铺满 300×200 的横向区域，超出部分居中裁切。
 当前菜单是 Home、Teaching、Biography，以及 Research 下的 Papers、Code、Notes、People。
 不包含 Books、Classes、MOOC 及其课程链接；正文内容留待之后继续完善。
 外观参考：https://web.stanford.edu/~boyd/index.html

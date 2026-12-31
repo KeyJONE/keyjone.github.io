@@ -1,0 +1,17 @@
+table.imgtable img {
+    object-fit: cover;
+}
+
+h2 a {
+    color: inherit;
+}
+
+.song-credit {
+    color: #555;
+    font-size: 0.95em;
+}
+
+.lyrics .long-verse {
+    break-inside: auto;
+    orphans: 8;
+}
