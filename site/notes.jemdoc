@@ -2,8 +2,8 @@
 = ZHANG, Qi -- Notes
 [https://feg.um.edu.mo/cee/ Department of Civil and Environmental Engineering], [https://www.um.edu.mo/ University of Macau]
 
-- [notes/finite-element-animation.html Finite element animation] (✓)
-- [https://mp.weixin.qq.com/s/7Tn-LuvGMfGxOUnXCqdwWQ B-bar formulation for CPE4 element] (✓)
-- [notes/thermoporoelasticity-of-a-hollow-sphere.html Thermoporoelasticity of a hollow sphere] (✓)
+- [notes/finite-element-animation.html Finite element animation]
+- [https://mp.weixin.qq.com/s/7Tn-LuvGMfGxOUnXCqdwWQ B-bar formulation for CPE4 element]
+- [notes/thermoporoelasticity-of-a-hollow-sphere.html Thermoporoelasticity of a hollow sphere]
 - Drucker-Prager and Mohr-Coulomb yield surfaces
 - Drucker-Prager return mapping in ALL cases
