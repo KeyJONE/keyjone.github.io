@@ -114,7 +114,8 @@ def generate():
     ]
     for year in sorted({p['group_year'] for p in papers},reverse=True):
         index.extend(['== '+str(year),''])
-        for p in (p for p in papers if p['group_year']==year):
+        year_papers=(p for p in papers if p['group_year']==year)
+        for p in sorted(year_papers,key=lambda p: p.get('list_last',False)):
             title=(link('papers/'+p['slug']+'.html',p['title'])
                    if p.get('detail_page',True) else text(p['title']))
             index.append((': {'+title+'} '+text(authors(p['authors']))).rstrip())

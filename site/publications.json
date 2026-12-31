@@ -1,5 +1,18 @@
 [
   {
+    "id": 60,
+    "slug": "prediction-of-tunneling-induced-stratum-deformation-using-a-finite-element-residual-guided-neural-network",
+    "title": "Prediction of tunneling-induced stratum deformation using a finite element residual-guided neural network",
+    "authors": [
+      "H. Zhang",
+      "Q. Zhang",
+      "Z. Zhang",
+      "W.-H. Zhou"
+    ],
+    "group_year": 2027,
+    "detail_page": false
+  },
+  {
     "id": 58,
     "slug": "an-iso-strain-dual-constituent-constitutive-model-for-thmc-analysis",
     "title": "An Iso-Strain Dual-Constituent Constitutive Model for THMC Analysis of Methane Hydrate-Bearing Sediments",
@@ -17,19 +30,7 @@
     "title": "Finite-Volume-Constrained Neural Operators for Label-Free Parametric Learning of Transient Darcy Flows in Heterogeneous Porous Media",
     "authors": [],
     "group_year": 2027,
-    "detail_page": false
-  },
-  {
-    "id": 60,
-    "slug": "prediction-of-tunneling-induced-stratum-deformation-using-a-finite-element-residual-guided-neural-network",
-    "title": "Prediction of tunneling-induced stratum deformation using a finite element residual-guided neural network",
-    "authors": [
-      "H. Zhang",
-      "Q. Zhang",
-      "Z. Zhang",
-      "W.-H. Zhou"
-    ],
-    "group_year": 2027,
+    "list_last": true,
     "detail_page": false
   },
   {
