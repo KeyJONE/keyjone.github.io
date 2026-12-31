@@ -87,8 +87,8 @@
   },
   {
     "id": 56,
-    "slug": "a-finite-element-residual-driven-physics-informed-neural-network",
-    "title": "A finite element residual-driven physics-informed neural network framework for forward and inverse analyses in solid mechanics",
+    "slug": "finite-element-residual-driven-neural-networks-for-elasticity",
+    "title": "Finite element residual-driven neural networks for elasticity: Stress recovery and noise-robust load identification",
     "authors": [
       "H. Zhang",
       "Q. Zhang",
@@ -97,7 +97,17 @@
       "L. Weng"
     ],
     "group_year": 2026,
-    "detail_page": false
+    "detail_page": true,
+    "abstract_kind": "omitted-by-owner",
+    "figures": [
+      {
+        "src": "../images/zhang-elasticity-framework.png",
+        "alt": "Workflow for stress recovery and load identification using a neural network and the finite element equilibrium residual.",
+        "width": 2828,
+        "height": 1338,
+        "display_width": 1200
+      }
+    ]
   },
   {
     "id": 57,

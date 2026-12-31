@@ -136,7 +136,8 @@ def generate():
         ]
         if p.get('chinese_title'):
             lines.extend([text(p['chinese_title'])+'\\n'+text(p['chinese_authors']),''])
-        lines.extend([citation(p),''])
+        if p.get('journal') or p.get('citation_override'):
+            lines.extend([citation(p),''])
         if p.get('equal_contributors'):
             lines.extend([text(authors(p['equal_contributors'])+' contributed equally to this work.'),''])
         if p.get('manuscript_url'):
