@@ -2,6 +2,39 @@ table.imgtable img {
     object-fit: cover;
 }
 
+.um-facts {
+    max-width: 62em;
+    line-height: 1.4;
+}
+
+.um-facts dl {
+    display: grid;
+    grid-template-columns: 10em 1fr;
+    gap: 0.65em 1em;
+    margin: 0.65em 0 0;
+}
+
+.um-facts dt {
+    margin: 0;
+    font-weight: bold;
+}
+
+.um-facts dd {
+    margin: 0;
+}
+
+.um-facts dt small {
+    display: block;
+    color: #555;
+    font-weight: normal;
+}
+
+.um-facts dt a {
+    color: #224b8d;
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+}
+
 h2 a {
     color: inherit;
 }
