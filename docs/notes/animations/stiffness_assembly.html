@@ -52,10 +52,10 @@ SOFTWARE.
 <div class="table-scroll"><table id="local-matrix" class="matrix local" aria-label="Eight by eight element stiffness matrix"></table></div>
 <div class="mapping"><h3>Local → global numbering</h3><p id="connectivity"></p><div id="dof-map"></div><p class="small">Local DOFs: <span data-tex="[u_1^{(e)},v_1^{(e)},\ldots,u_4^{(e)},v_4^{(e)}]">[u₁⁽ᵉ⁾, v₁⁽ᵉ⁾, …, u₄⁽ᵉ⁾, v₄⁽ᵉ⁾]</span>. Local nodes 1–4 run counterclockwise.</p></div>
 </section>
-<section class="panel global-panel"><div class="panel-heading"><p class="eyebrow">GLOBAL MATRIX</p><div class="title-line"><h2 id="global-title">K · 16 × 16</h2><div class="tabs" aria-label="Global matrix view"><button id="full-view" aria-pressed="true">Full 16 × 16</button><button id="reduced-view" aria-pressed="false">Free 13 × 13</button></div></div><p class="small" id="matrix-help">Tinted cells receive a contribution from the selected element. Each coloured number identifies a contributing element.</p></div>
+<section class="panel global-panel"><div class="panel-heading"><p class="eyebrow">GLOBAL MATRIX</p><div class="title-line"><h2 id="global-title">K · 16 × 16</h2><div class="tabs" aria-label="Global matrix view"><button id="full-view" aria-pressed="true">Full 16 × 16</button><button id="reduced-view" aria-pressed="false">Free 13 × 13</button></div></div><p class="small" id="matrix-help">Tinted cells receive a contribution from the selected element. Each colored number identifies a contributing element.</p></div>
 <div class="table-scroll global-scroll"><table id="global-matrix" class="matrix global" aria-label="Global stiffness matrix"></table></div>
 <div class="global-key"><span><i class="key-cell"></i>Selected element</span><span><i class="key-cell constrained-key"></i>Prescribed DOF</span><label><input type="checkbox" id="mark-constraints">Mark constrained rows &amp; columns</label></div>
-<p id="matrix-caption" class="small matrix-caption">Coloured numbers identify contributing elements, not stiffness values. Click a cell to see its sum.</p>
+<p id="matrix-caption" class="small matrix-caption">Colored numbers identify contributing elements, not stiffness values. Click a cell to see its sum.</p>
 <div id="system-line" class="system-line"></div>
 </section>
 </div>
@@ -303,8 +303,8 @@ SOFTWARE.
     $('full-view').setAttribute('aria-pressed',String(!state.reduced));
     $('reduced-view').setAttribute('aria-pressed',String(state.reduced));
     $('mark-constraints').checked=state.mark;
-    $('matrix-help').textContent=state.reduced?'Free DOFs only. Labels keep the original global numbers 2–14.':state.assembled<3?'Only elements added so far appear here. Watch shared cells collect more contributions.':'Tinted cells receive a contribution from the selected element. Coloured numbers identify contributing elements.';
-    $('matrix-caption').textContent=state.assembled<3?'Grey 0: no contribution added yet. Coloured numbers are element IDs, not stiffness values.':'Coloured numbers are element IDs, not stiffness values. Grey 0: no element connects these DOFs. Click a cell to see its sum.';
+    $('matrix-help').textContent=state.reduced?'Free DOFs only. Labels keep the original global numbers 2–14.':state.assembled<3?'Only elements added so far appear here. Watch shared cells collect more contributions.':'Tinted cells receive a contribution from the selected element. Colored numbers identify contributing elements.';
+    $('matrix-caption').textContent=state.assembled<3?'Gray 0: no contribution added yet. Colored numbers are element IDs, not stiffness values.':'Colored numbers are element IDs, not stiffness values. Gray 0: no element connects these DOFs. Click a cell to see its sum.';
     // Put the vector definition on its own line: a middle dot could suggest multiplication.
     $('system-line').innerHTML=state.reduced?math('K_{ff}d_f=F_f','Kff df = Ff')+'<br><span class="small">13 unknown displacements. Original global DOFs: 2–14.</span>':math('Kd=F+R','Kd = F + R')+'<br><span class="small">where </span>'+math(String.raw`d=[u_1,v_1,u_2,v_2,\ldots,u_8,v_8]^{\mathsf T}`,'d = [u1,v1,…,u8,v8]ᵀ')+'<br><span class="small">'+math('F','F')+' is the applied-load vector; '+math('R','R')+' contains support reactions (zero on free DOFs).</span>';
     if(state.assembled<3) $('system-line').textContent='Assembly in progress: '+state.assembled+' of 3 element matrices added. Finish assembly before applying the supports.';
