@@ -9,7 +9,7 @@ table.imgtable img {
 
 .um-facts dl {
     display: grid;
-    grid-template-columns: 10em 1fr;
+    grid-template-columns: 13em 1fr;
     gap: 0.65em 1em;
     margin: 0.65em 0 0;
 }
